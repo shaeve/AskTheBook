@@ -1,0 +1,26 @@
+cd D:\book-professor/backend
+
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+
+pip install -r ..\requirements.txt
+pip install "httpx==0.27.2"
+
+python main.py
+
+frontend
+
+cd D:\book-professor/frontend
+
+npm install
+npm run dev
+
+python.exe -m pip install --upgrade pip
+
+lower quality 
+GROQ_MODEL=llama-3.1-8b-instant
+og
+GROQ_MODEL=llama-3.3-70b-versatile
+
+What changed: Added a SKIP_EVAL=true flag (defaults to true) that bypasses the 4-stage LLM evaluation pipeline entirely. Questions are accepted automatically with a score of 4.0/5. This saves ~20 token-heavy LLM calls per quiz.
+When you eventually upgrade to Groq's paid tier or switch to a model with higher limits, you can turn the full evaluation back on by adding SKIP_EVAL=false to your backend/.env.
